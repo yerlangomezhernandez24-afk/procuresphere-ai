@@ -1,7 +1,7 @@
 {
   "version": "1.0.0-rc.1",
   "files": 306,
-  "bytes": 6048754,
+  "bytes": 6048740,
   "license": "MIT",
   "inputs": {
     "preflight_zip_sha256": "c9192567689ec4bdbf8153c5d80a01222580fd36bd39547c6caa58ef8bfec603",
@@ -12,14 +12,16 @@
       "README.md",
       "docs/RELEASE_READINESS.md",
       "docs/security/LICENSE_COMPLIANCE_REPORT.md",
-      "docs/security/PUBLICATION_LICENSE_REVIEW.md"
-    ]
+      "docs/security/PUBLICATION_LICENSE_REVIEW.md",
+      ".github/workflows/ci.yml"
+    ],
+    "supersedes_publication_zip_sha256": "e72b96e9667b8720a60d595eccc23131378f16861c7df81e0afbc88d368717da"
   },
   "entries": [
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 2147,
-      "sha256": "4839df1216c5880c61aa34632360049b6fd04c052bf6f0ff763d920e69af9155"
+      "bytes": 2133,
+      "sha256": "76e035df56749743bd4150c8f5183ae0eb851c4db068a028f8c335e3eb5fd63a"
     },
     {
       "path": ".gitignore",

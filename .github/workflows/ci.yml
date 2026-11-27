@@ -32,7 +32,7 @@ jobs:
         run: ./scripts/Initialize-Postgres.ps1 -CandidateOnly
       - name: Backend, TypeScript, build and selected browser suites
         env:
-          PYTEST_ADDOPTS: '--junitxml=../.runtime/ci-backend.xml'
+          PYTEST_ADDOPTS: '--junitxml=ci-backend.xml'
         shell: pwsh
         run: ./scripts/Test-Local.ps1 -Browser chromium
       - name: Real ERP and worker recovery
@@ -57,5 +57,5 @@ jobs:
         if: always()
         with:
           name: backend-test-report
-          path: .runtime/ci-backend.xml
-          if-no-files-found: ignore
+          path: backend/ci-backend.xml
+          if-no-files-found: error
