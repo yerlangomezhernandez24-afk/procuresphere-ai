@@ -1,0 +1,157 @@
+{
+  "complete.pdf": {
+    "state": "EXTRACTED",
+    "fields": {
+      "invoice_number": "SYN-INV-030",
+      "issued_on": "2026-11-25",
+      "due_on": "2026-12-25",
+      "currency": "USD",
+      "reported_total": "3000.00",
+      "terms": "30 days",
+      "lines": [
+        {
+          "item_code": "IT-01",
+          "description": "Equipos verificados",
+          "unit": "EACH",
+          "quantity": "30",
+          "unit_cost": "100.00",
+          "discount_rate": "0",
+          "tax_rate": "0",
+          "order_position": "1",
+          "extra": "0"
+        }
+      ]
+    }
+  },
+  "discount-tax.pdf": {
+    "state": "EXTRACTED",
+    "fields": {
+      "invoice_number": "SYN-TAX-010",
+      "issued_on": "2026-11-25",
+      "due_on": "2026-12-25",
+      "currency": "CRC",
+      "reported_total": "118.65",
+      "terms": "30 dias",
+      "lines": [
+        {
+          "item_code": "SERV-1",
+          "description": "Servicio sintetico",
+          "unit": "HOUR",
+          "quantity": "2.500",
+          "unit_cost": "44.00",
+          "discount_rate": "5",
+          "tax_rate": "13",
+          "order_position": "2",
+          "extra": "0.50"
+        }
+      ]
+    }
+  },
+  "missing-date.pdf": {
+    "state": "REVIEW_REQUIRED",
+    "fields": {
+      "invoice_number": "SYN-FALTANTE",
+      "issued_on": "2026-11-25",
+      "currency": "USD",
+      "reported_total": "3000.00",
+      "terms": "30 days",
+      "lines": [
+        {
+          "item_code": "IT-01",
+          "description": "Equipos verificados",
+          "unit": "EACH",
+          "quantity": "30",
+          "unit_cost": "100.00",
+          "discount_rate": "0",
+          "tax_rate": "0",
+          "order_position": "1",
+          "extra": "0"
+        }
+      ],
+      "due_on": null
+    }
+  },
+  "conflicting-total.pdf": {
+    "state": "REVIEW_REQUIRED",
+    "fields": {
+      "invoice_number": "SYN-INV-030",
+      "issued_on": "2026-11-25",
+      "due_on": "2026-12-25",
+      "currency": "USD",
+      "reported_total": "3000.00",
+      "terms": "30 days",
+      "lines": [
+        {
+          "item_code": "IT-01",
+          "description": "Equipos verificados",
+          "unit": "EACH",
+          "quantity": "30",
+          "unit_cost": "100.00",
+          "discount_rate": "0",
+          "tax_rate": "0",
+          "order_position": "1",
+          "extra": "0"
+        }
+      ]
+    }
+  },
+  "image-only.pdf": {
+    "state": "UNSUPPORTED",
+    "fields": {}
+  },
+  "complete.json": {
+    "state": "EXTRACTED",
+    "fields": {
+      "invoice_number": "SYN-INV-030",
+      "issued_on": "2026-11-25",
+      "due_on": "2026-12-25",
+      "currency": "USD",
+      "reported_total": "3000.00",
+      "terms": "30 days",
+      "lines": [
+        {
+          "item_code": "IT-01",
+          "description": "Equipos verificados",
+          "unit": "EACH",
+          "quantity": "30",
+          "unit_cost": "100.00",
+          "discount_rate": "0",
+          "tax_rate": "0",
+          "order_position": "1",
+          "extra": "0"
+        }
+      ]
+    }
+  },
+  "valid.xml": {
+    "state": "EXTRACTED",
+    "fields": {
+      "invoice_number": "SYN-XML-010",
+      "issued_on": "2026-11-25",
+      "due_on": "2026-12-25",
+      "currency": "USD",
+      "reported_total": "118.65",
+      "lines": [
+        {
+          "item_code": "SERV-1",
+          "description": "Servicio sintetico",
+          "unit": "HOUR",
+          "quantity": "2.500",
+          "unit_cost": "44.00",
+          "discount_rate": "5",
+          "tax_rate": "13",
+          "order_position": "2",
+          "extra": "0.50"
+        }
+      ]
+    }
+  },
+  "invalid.xml": {
+    "state": "FAILED",
+    "fields": {}
+  },
+  "corrupt.pdf": {
+    "state": "FAILED",
+    "fields": {}
+  }
+}

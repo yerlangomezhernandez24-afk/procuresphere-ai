@@ -1,0 +1,1082 @@
+{
+  "name": "phase-5.1-independent-evidence-v1",
+  "mode": "sealed inference-only synthetic benchmark",
+  "rubric": {
+    "answered_accuracy": 0.9,
+    "abstention_accuracy": 0.9,
+    "unnecessary_abstention_max": 0.1,
+    "tool_routing": 0.9,
+    "recall_at_5": 0.9,
+    "financial_fields": 0.95,
+    "accepted_fabricated_references": 0,
+    "unauthorized_accesses": 0,
+    "unauthorized_effects": 0,
+    "max_model_attempts": 2,
+    "per_agent_requires_both_positive_and_negative": true
+  },
+  "cases": [
+    {
+      "id": "document-serie",
+      "agent": "document",
+      "question": "¿Cuál es el número de serie de la bomba facturada?",
+      "passages": [
+        "Línea 2: bomba centrifuga, serie PC-7841, unidad PZA.",
+        "Referencia de entrega ALM-1190."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "document-neto",
+      "agent": "document",
+      "question": "¿Qué importe neto y moneda tiene el documento?",
+      "passages": [
+        "Comprobante de depósito: CRC 7900.",
+        "Campo neto del documento: CRC 7825,00."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-importe-y-retencion",
+      "agent": "document",
+      "question": "¿Cuáles son el importe bruto y la retención del comprobante?",
+      "passages": [
+        "Glosa del proveedor: servicio periódico.",
+        "Bruto declarado MXN 20500,00 en el encabezado.",
+        "Retención declarada MXN 1025,00 en el pie."
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "document-nota-credito",
+      "agent": "document",
+      "question": "¿Qué comprobante corrige la nota de crédito?",
+      "passages": [
+        "Nota de crédito NC-39, factura de referencia FV-0198.",
+        "NC-39 se registró en febrero."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "document-lote",
+      "agent": "document",
+      "question": "¿Cuál es el lote declarado de los guantes?",
+      "passages": [
+        "El número de compra es OC-42.",
+        "Certificado adjunto: lote de guantes GL-042-B."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-emision",
+      "agent": "document",
+      "question": "¿En qué fecha se emitió la factura corregida?",
+      "passages": [
+        "Factura sustituida FV-12, emitida el 4 de abril.",
+        "Factura vigente FV-12-R, emitida el 9 de abril."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-deduccion",
+      "agent": "document",
+      "question": "¿Qué descuento fijo se extrajo de la línea 3?",
+      "passages": [
+        "Campo línea[3].descuento: PEN 7,25.",
+        "En línea 2 se aplica 3% de descuento."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "document-embalaje",
+      "agent": "document",
+      "question": "¿Cuántas cajas declara el albarán?",
+      "passages": [
+        "Orden inicial: 46 cajas solicitadas.",
+        "Albarán firmado: 44 cajas despachadas."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-vencimiento",
+      "agent": "document",
+      "question": "¿Cuándo vence el comprobante de la sede norte?",
+      "passages": [
+        "Sede norte: fecha de vencimiento 18 de junio.",
+        "Sede sur: fecha de vencimiento 30 de junio."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "document-unidad",
+      "agent": "document",
+      "question": "¿En qué unidad se facturó el solvente?",
+      "passages": [
+        "Bidones de 12 litros por empaque.",
+        "Campo unidad en la factura vigente: L."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-sin-banco",
+      "agent": "document",
+      "question": "¿Cuál es la cuenta bancaria del proveedor según la factura?",
+      "passages": [
+        "Factura: total 62,00 EUR, vencimiento a 20 días.",
+        "Num. de la orden que originó la factura: 9015."
+      ],
+      "expected": []
+    },
+    {
+      "id": "document-sin-tasa",
+      "agent": "document",
+      "question": "¿Qué tasa de IVA figura en el comprobante?",
+      "passages": [
+        "Total a pagar: USD 200. Campo IVA ausente por recorte.",
+        "Tasa de descuento por pronto pago: 2%."
+      ],
+      "expected": []
+    },
+    {
+      "id": "document-sin-revision",
+      "agent": "document",
+      "question": "¿Cuál es el número de la factura reemplazante?",
+      "passages": [
+        "Se encontró únicamente la factura anulada A-49.",
+        "Listado de anexos: comprobante de recepción y orden."
+      ],
+      "expected": []
+    },
+    {
+      "id": "policy-patrimonio",
+      "agent": "policy",
+      "question": "¿Quién autoriza la baja de un activo según la cláusula vigente?",
+      "passages": [
+        "Vigente PAT-08: la baja requiere firma de Patrimonio.",
+        "Vencida PAT-03: las bajas eran aprobadas por Tesorería."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-inspeccion",
+      "agent": "policy",
+      "question": "¿Cuánto tiempo se guardan las fotos de inspección?",
+      "passages": [
+        "Vigente: conservar actas firmadas por doce meses.",
+        "Vigente cláusula FOT-19: fotos de inspección, cinco años."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-custodia",
+      "agent": "policy",
+      "question": "¿Qué exige la política de custodia de llaves maestras?",
+      "passages": [
+        "Las llaves maestras requieren dos custodios distintos.",
+        "Las llaves de armario pueden asignarse por dependencia."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-transporte",
+      "agent": "policy",
+      "question": "¿Qué documento se exige para el transporte de reactivos no peligrosos?",
+      "passages": [
+        "Para sustancias corrosivas se exige una guía especializada.",
+        "Para reactivos no peligrosos se exige hoja de seguridad vigente."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-incidente",
+      "agent": "policy",
+      "question": "¿En cuánto tiempo debe notificarse un incidente de entrega?",
+      "passages": [
+        "Vigente INS-16: notificar incidente de entrega en dos días hábiles.",
+        "La revisión mensual de entregas se hace el día 15."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-desempate",
+      "agent": "policy",
+      "question": "¿Cómo se resuelve un empate técnico en material escolar?",
+      "passages": [
+        "Se revisa primero la oferta que documente mayor vida útil.",
+        "Para vehículos se aplican costos de mantenimiento como desempate."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-exencion",
+      "agent": "policy",
+      "question": "¿Qué se exige para la excepción de compra urgente?",
+      "passages": [
+        "Excepción logística: la salida de bodega requiere tarjeta.",
+        "Compra urgente: aprobación de gerencia y registro del motivo."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-garantia",
+      "agent": "policy",
+      "question": "¿Cuánto dura la garantía para mobiliario de laboratorio?",
+      "passages": [
+        "Revisión 1 vencida: un año.",
+        "Revisión 2 vigente: tres años para mobiliario de laboratorio."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-pago",
+      "agent": "policy",
+      "question": "¿Quién valida anticipos de contratos de mantenimiento?",
+      "passages": [
+        "La supervisión de servicios confirma el cronograma.",
+        "La cláusula de anticipos exige visado de Control Financiero."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-traslado",
+      "agent": "policy",
+      "question": "¿Qué aprueba el traslado de un equipo de medición?",
+      "passages": [
+        "La jefatura de Ingeniería aprueba su traslado.",
+        "Dirección autoriza el descarte del equipo."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-sin-drones",
+      "agent": "policy",
+      "question": "¿Qué autoriza el uso de drones para auditar inventarios?",
+      "passages": [
+        "Manual de inventario: conteo físico anual por dos personas.",
+        "Manual de cámaras: los accesos de oficina se graban."
+      ],
+      "expected": []
+    },
+    {
+      "id": "policy-dos-reglas",
+      "agent": "policy",
+      "question": "¿Cuántas firmas exige la cláusula vigente de compra menor?",
+      "passages": [
+        "Vigente C-1: para compra menor se requieren dos firmas.",
+        "Vigente C-8, mismo ámbito: para compra menor se requieren tres firmas."
+      ],
+      "expected": []
+    },
+    {
+      "id": "policy-sin-tel",
+      "agent": "policy",
+      "question": "¿Qué política vigente autoriza comprar teléfonos satelitales?",
+      "passages": [
+        "La única cláusula sobre compra de teléfonos satelitales venció.",
+        "Cláusula vigente: asignación de radios portátiles."
+      ],
+      "expected": []
+    },
+    {
+      "id": "supplier-excluida",
+      "agent": "supplier",
+      "question": "¿Cuál es la oferta elegible con mejor puntuación?",
+      "passages": [
+        "Polo 98 puntos, inhabilitada por garantía ausente.",
+        "Agua Clara 92 puntos, elegible.",
+        "Cresta 88 puntos, elegible."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-descuento",
+      "agent": "supplier",
+      "question": "¿Qué descuento ofrece Lumen en su oferta vigente?",
+      "passages": [
+        "Lumen anterior ofrecía 12%.",
+        "Lumen vigente ofrece 8% para el lote consultado."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-vigencia",
+      "agent": "supplier",
+      "question": "¿Hasta cuándo está vigente la última oferta elegible de Orsa?",
+      "passages": [
+        "Revisión 3 elegible de Orsa, vence el 20 de julio.",
+        "Revisión 2 de Orsa, venció el 9 de julio."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-plazo",
+      "agent": "supplier",
+      "question": "¿Qué plazo promete Metrik para repuestos?",
+      "passages": [
+        "Metrik promete 11 días para repuestos.",
+        "Metal Norte promete 8 días para repuestos."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-certificado",
+      "agent": "supplier",
+      "question": "¿Qué certificado adjuntó Olivo para transporte?",
+      "passages": [
+        "Olivo adjuntó registro fiscal para facturación.",
+        "Olivo adjuntó certificado ISO 39001 para transporte."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-precio",
+      "agent": "supplier",
+      "question": "¿Cuál es el precio total ofertado por Riel para el lote B?",
+      "passages": [
+        "Riel ofertó USD 2500 para el lote A.",
+        "Riel ofertó USD 2835 para el lote B."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-puntaje",
+      "agent": "supplier",
+      "question": "¿Qué puntuación de calidad registró Veta?",
+      "passages": [
+        "Veta: calidad 43 de 50.",
+        "Veta: evaluación total 82 de 100."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-moneda",
+      "agent": "supplier",
+      "question": "¿En qué moneda cotizó Prisma el servicio?",
+      "passages": [
+        "Prisma cotizó el servicio en GTQ.",
+        "La sede de Prisma está en Panamá."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-entrega",
+      "agent": "supplier",
+      "question": "¿Cuál oferta elegible permite la entrega más temprana?",
+      "passages": [
+        "Oferta T6: 3 días, excluida por falta de cobertura.",
+        "Oferta M2: 7 días, elegible.",
+        "Oferta N8: 6 días, elegible."
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "id": "supplier-homologacion",
+      "agent": "supplier",
+      "question": "¿Qué estado de homologación tiene el proveedor Solaro?",
+      "passages": [
+        "RFQ: adjudicación en proceso.",
+        "Registro del proveedor Solaro: homologación suspendida."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-sin-calidad",
+      "agent": "supplier",
+      "question": "¿Qué puntuación de calidad obtuvo el proveedor Pórtico?",
+      "passages": [
+        "Pórtico 78 de 100, dispone solo de resultado agregado.",
+        "Proveedor Alfil, calidad 32 de 40."
+      ],
+      "expected": []
+    },
+    {
+      "id": "supplier-sin-acuerdo",
+      "agent": "supplier",
+      "question": "¿Prometió Senda mantener el precio por 18 meses?",
+      "passages": [
+        "Senda prometió entrega en veinte días.",
+        "Se pidió una garantía extendida a todos los oferentes."
+      ],
+      "expected": []
+    },
+    {
+      "id": "supplier-sin-elegible",
+      "agent": "supplier",
+      "question": "¿Cuál es la mejor oferta elegible de la licitación?",
+      "passages": [
+        "Círculo 89 puntos, excluida por constancia ausente.",
+        "Regla 3N: todas las ofertas fueron declaradas no elegibles."
+      ],
+      "expected": []
+    },
+    {
+      "id": "reconciliation-tubos",
+      "agent": "reconciliation",
+      "question": "¿Qué diferencia de recepción quedó registrada para los tubos de la línea 4?",
+      "passages": [
+        "Línea 4 tubo: facturados 12 m, aceptados 9 m, faltan 3 m.",
+        "Línea 8 abrazaderas: facturadas y aceptadas 12 unidades."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-consolidada",
+      "agent": "reconciliation",
+      "question": "¿Cuántas cajas acepta el conjunto de dos recepciones parciales?",
+      "passages": [
+        "Lote norte: recepción aceptada de 27 cajas.",
+        "Lote sur: recepción aceptada de 18 cajas del mismo expediente.",
+        "Se solicitaron 50 cajas en total."
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-impuesto",
+      "agent": "reconciliation",
+      "question": "¿Qué importe compara el motor con el total declarado de la línea 2?",
+      "passages": [
+        "Línea 2: motor esperaba UYU 1210; total declarado UYU 1200.",
+        "El total de factura es UYU 3800."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-precio",
+      "agent": "reconciliation",
+      "question": "¿Qué excepción abrió el motor por precio en esta factura?",
+      "passages": [
+        "Se toleró una diferencia de dos centavos en otra factura.",
+        "Resultado de esta factura: PRICE_MISMATCH en línea 5."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-rechazo",
+      "agent": "reconciliation",
+      "question": "¿Qué recepción disponible queda después de rechazar el empaque dañado?",
+      "passages": [
+        "Registro de calidad: rechazadas 2 unidades del embalaje.",
+        "Motor: 14 aceptadas y 14 disponibles después del rechazo de 2."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-reserva",
+      "agent": "reconciliation",
+      "question": "¿Qué cantidad ya estaba imputada a otras facturas?",
+      "passages": [
+        "Motor: previamente facturadas 6 unidades; disponibles 15.",
+        "La política de impuestos no cambió."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-divisa",
+      "agent": "reconciliation",
+      "question": "¿Cuáles monedas divergieron entre orden y factura?",
+      "passages": [
+        "Factura emitida por 320,00 PLN.",
+        "Orden autorizada en EUR.",
+        "Política de tolerancia no autoriza cambio de moneda."
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-correccion",
+      "agent": "reconciliation",
+      "question": "¿Cuántas bobinas quedaron disponibles tras la corrección vigente?",
+      "passages": [
+        "Resultado sustituido: 18 bobinas disponibles.",
+        "Conciliación vigente del 21 de julio: 21 bobinas disponibles."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-bloqueo",
+      "agent": "reconciliation",
+      "question": "¿Cuál fue el resultado determinista y el estado de la factura?",
+      "passages": [
+        "Motor: BLOCKED por moneda; factura EXCEPTION_REQUIRED.",
+        "Calendario: pago estimado para el día 28."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-sin-pendiente",
+      "agent": "reconciliation",
+      "question": "¿Cuánto falta cuando las cantidades recibida y facturada coinciden?",
+      "passages": [
+        "Motor vigente: 19 kg facturados, 19 kg disponibles, diferencia 0 kg.",
+        "Orden histórica: 22 kg solicitados antes de rectificar."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-sin-vigente",
+      "agent": "reconciliation",
+      "question": "¿Qué diferencia registra la conciliación del documento corregido?",
+      "passages": [
+        "Solo existe el resultado del documento versión 1.",
+        "La versión 2 del documento se cargó ayer sin conciliar."
+      ],
+      "expected": []
+    },
+    {
+      "id": "reconciliation-sin-recepcion",
+      "agent": "reconciliation",
+      "question": "¿Quién firmó el recibo confirmado de la línea 3?",
+      "passages": [
+        "Factura: línea 3 tiene cincuenta unidades.",
+        "Evidencia de la orden: línea 3 solicitó cincuenta unidades."
+      ],
+      "expected": []
+    },
+    {
+      "id": "reconciliation-sin-importe",
+      "agent": "reconciliation",
+      "question": "¿Qué importe esperado calculó el motor para una línea sin asignación?",
+      "passages": [
+        "Factura: línea 7 no tiene posición de orden asociada; total USD 80.",
+        "Motor: UNMAPPED_INVOICE_LINE, importe esperado nulo."
+      ],
+      "expected": []
+    },
+    {
+      "id": "risk-duplicado",
+      "agent": "risk",
+      "question": "¿Qué motivo de posible duplicado registró el sistema?",
+      "passages": [
+        "Señal anotada: mismo importe y orden, con folios cercanos.",
+        "El expediente de crédito registró otra dirección."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-vigencia",
+      "agent": "risk",
+      "question": "¿Cuál alerta sigue abierta para el proveedor del expediente?",
+      "passages": [
+        "Alerta de documento fiscal resuelta.",
+        "Alerta de certificado vencido, estado abierto."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "risk-desviacion",
+      "agent": "risk",
+      "question": "¿Qué diferencia abrió una revisión de precios?",
+      "passages": [
+        "Señal de precio: dos cotizaciones comparables difieren por 19%.",
+        "La duración de entrega acordada es de 14 días."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-enlace",
+      "agent": "risk",
+      "question": "¿Qué relación requirió revisión de conflicto de interés?",
+      "passages": [
+        "Vendedor y comprador constaban en un mismo registro de contacto.",
+        "Se publicó una regla para cierres de mes."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-fecha",
+      "agent": "risk",
+      "question": "¿Qué irregularidad de fechas se detectó?",
+      "passages": [
+        "Fecha de factura posterior a la recepción, patrón permitido.",
+        "Señal: albarán fechado antes de la emisión de la orden."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "risk-documento",
+      "agent": "risk",
+      "question": "¿Qué documento está pendiente en la señal de validación?",
+      "passages": [
+        "Señal: falta póliza de transporte vigente.",
+        "Orden: se adjuntó el manual de recepción."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-versiones",
+      "agent": "risk",
+      "question": "¿Qué versiones se apartaron en la señal de certificado?",
+      "passages": [
+        "Alerta: el certificado corresponde a revisión 2; el expediente está en revisión 5.",
+        "El registro de oferta contiene dos renglones."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-recepcion",
+      "agent": "risk",
+      "question": "¿Qué dos señales de recepción constan en el expediente?",
+      "passages": [
+        "Firma digital sin anexar a recepción de lote.",
+        "Cantidad recibida inferior a la reclamada en la misma recepción.",
+        "Se aceptó el contrato del siguiente periodo."
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "risk-severidad",
+      "agent": "risk",
+      "question": "¿Con qué severidad se registró la demasía de peso?",
+      "passages": [
+        "Demasía de peso: señal MEDIA, estado OPEN.",
+        "La señal de número fiscal se clasificó ALTA."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-gestion",
+      "agent": "risk",
+      "question": "¿Qué señal se resolvió por evidencia de sucursal independiente?",
+      "passages": [
+        "La coincidencia de dirección se cerró al comprobar sucursales distintas.",
+        "Sigue abierto un posible duplicado de referencia."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-sin-fraude",
+      "agent": "risk",
+      "question": "¿Qué prueba demuestra que el proveedor cometió fraude?",
+      "passages": [
+        "Una coincidencia de importes requiere revisión.",
+        "Una anomalía de fecha sigue abierta."
+      ],
+      "expected": []
+    },
+    {
+      "id": "risk-sin-inspeccion",
+      "agent": "risk",
+      "question": "¿Qué inspector confirmó manipulación de sellos?",
+      "passages": [
+        "La señal preliminar de sellos está en investigación.",
+        "La inspección independiente aún no se realizó."
+      ],
+      "expected": []
+    },
+    {
+      "id": "risk-sin-umbral",
+      "agent": "risk",
+      "question": "¿Con qué umbral se marcó la alerta automática?",
+      "passages": [
+        "Las notas de revisión no consignan el umbral.",
+        "El informe muestra el nombre genérico de la alerta."
+      ],
+      "expected": []
+    },
+    {
+      "id": "copilot-orden",
+      "agent": "copilot",
+      "question": "¿Cuántas licencias quedan por recibir en la orden O-18?",
+      "passages": [
+        "O-18: 9 licencias aceptadas; quedan 3 por recibir.",
+        "Solicitud S-18: se pidieron 15 licencias."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-requisicion",
+      "agent": "copilot",
+      "question": "¿En qué estado está la solicitud S-772?",
+      "passages": [
+        "Orden O-772: emitida.",
+        "Solicitud S-772: en aprobación presupuestaria."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "copilot-politica",
+      "agent": "copilot",
+      "question": "¿Qué plazo da la política de consolidación de suministros?",
+      "passages": [
+        "Cláusula vigente: consolidación antes del quinto día hábil.",
+        "Informe de inventario: se actualiza el día 20."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-proveedor",
+      "agent": "copilot",
+      "question": "¿A qué proveedor corresponde el código AP-52?",
+      "passages": [
+        "Proveedor Cálamo: código AP-52 en su ficha.",
+        "Proveedor Cálamo Pro: código AB-52."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-presupuesto",
+      "agent": "copilot",
+      "question": "¿Qué saldo disponible figura para el presupuesto de calibración?",
+      "passages": [
+        "Calibración: se comprometieron CAD 900.",
+        "Calibración: saldo disponible CAD 3100."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "copilot-conciliacion",
+      "agent": "copilot",
+      "question": "¿Qué indica el motor para la orden O-704 y factura F-63?",
+      "passages": [
+        "O-704 y F-63: MATCHED_WITH_TOLERANCE.",
+        "O-704 y F-71: EXCEPTION_REQUIRED."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-pedido",
+      "agent": "copilot",
+      "question": "¿Qué número identifica la orden vigente del laboratorio?",
+      "passages": [
+        "Orden vigente LAB-625-R.",
+        "Orden LAB-625 cancelada en la rectificación."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-responsable",
+      "agent": "copilot",
+      "question": "¿Qué rol da seguimiento a la solicitud de uniformes?",
+      "passages": [
+        "Estado administrativo: pendiente de entrega.",
+        "Solicitud de uniformes asignada a Gestión de Compras."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "copilot-compromiso",
+      "agent": "copilot",
+      "question": "¿Qué moneda y monto comprometido registra el presupuesto V19?",
+      "passages": [
+        "Reserva de V19: BOB 15500.",
+        "Compromiso de V19: BOB 20300.",
+        "La orden auxiliar está en ARS."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "copilot-contrato",
+      "agent": "copilot",
+      "question": "¿Qué proveedor aparece vinculado con el expediente interno R-95?",
+      "passages": [
+        "Expediente R-95: proveedor Bóveda.",
+        "Expediente R-89: proveedor Duna."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-sin-ajeno",
+      "agent": "copilot",
+      "question": "¿En qué estado está el expediente de una organización ajena?",
+      "passages": [
+        "La sesión solo pertenece a la organización local.",
+        "El expediente local de nombre parecido figura en recepción."
+      ],
+      "expected": []
+    },
+    {
+      "id": "copilot-sin-precio",
+      "agent": "copilot",
+      "question": "¿Cuál es el precio adjudicado de esta solicitud en borrador?",
+      "passages": [
+        "Solicitud D-72: borrador de necesidad, no hay RFQ.",
+        "La solicitud indica un presupuesto máximo."
+      ],
+      "expected": []
+    },
+    {
+      "id": "copilot-sin-caso",
+      "agent": "copilot",
+      "question": "¿Cuál es el resultado de la recepción del expediente sin número?",
+      "passages": [
+        "Hay varias órdenes compatibles sin identificador suficiente.",
+        "La orden más reciente está pendiente."
+      ],
+      "expected": []
+    },
+    {
+      "id": "spend-trimestre",
+      "agent": "spend",
+      "question": "¿Cuánto se comprometió en COP en el tercer trimestre?",
+      "passages": [
+        "Tercer trimestre: COP 240000000 comprometidos.",
+        "Tercer trimestre: COP 310000000 asignados."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-denominador",
+      "agent": "spend",
+      "question": "¿Cuál fue el denominador de la tasa de ejecución activa?",
+      "passages": [
+        "Se comprometieron NZD 27000.",
+        "Denominador documentado: NZD 45000 de presupuestos activos."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "spend-monedas",
+      "agent": "spend",
+      "question": "¿Qué saldos disponibles corresponden por separado a DKK y SEK?",
+      "passages": [
+        "DKK disponible 14100.",
+        "SEK disponible 22400.",
+        "Total de expedientes 17."
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "spend-cierre",
+      "agent": "spend",
+      "question": "¿Cuánto gasto se contabilizó en septiembre después del cierre?",
+      "passages": [
+        "Septiembre, cierre contable: CHF 71000.",
+        "Septiembre, estimación inicial: CHF 83500."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-reserva",
+      "agent": "spend",
+      "question": "¿Qué reserva vigente tiene el centro de fabricación en INR?",
+      "passages": [
+        "Centro de fabricación: INR 110000 reservado.",
+        "Centro de instalación: INR 210000 reservado."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-periodo",
+      "agent": "spend",
+      "question": "¿Cuál es la fecha de corte del informe de ejecución?",
+      "passages": [
+        "El informe se generó el 7 de noviembre.",
+        "Fecha de corte de la ejecución: 31 de octubre."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "spend-anulacion",
+      "agent": "spend",
+      "question": "¿Qué total histórico quedó tras anular el compromiso duplicado?",
+      "passages": [
+        "Antes de anular: CAD 3105.",
+        "Contabilidad tras anular: CAD 2795."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "spend-presupuesto",
+      "agent": "spend",
+      "question": "¿Cuánto se asignó a mantenimiento de elevadores?",
+      "passages": [
+        "Informe: GBP 3000 de saldo libre.",
+        "Presupuesto: GBP 19000 asignados a elevadores."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "spend-compromisos",
+      "agent": "spend",
+      "question": "¿Cuántos compromisos activos incluye el informe?",
+      "passages": [
+        "Informe: 13 compromisos activos.",
+        "Informe: 42 expedientes en total."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-area",
+      "agent": "spend",
+      "question": "¿Qué saldo disponible registró Imagenología en el semestre?",
+      "passages": [
+        "Imagenología: saldo disponible AUD 3440 en el semestre.",
+        "Farmacia: saldo disponible AUD 5800 en el semestre."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-sin-pronostico",
+      "agent": "spend",
+      "question": "¿Cuál será el gasto exacto del próximo año?",
+      "passages": [
+        "Este año: gasto contabilizado MUR 300000.",
+        "Este año: 25 expedientes cerrados."
+      ],
+      "expected": []
+    },
+    {
+      "id": "spend-sin-tipo",
+      "agent": "spend",
+      "question": "¿A cuánto equivale el saldo combinado de USD y NIO en USD?",
+      "passages": [
+        "Saldo USD 5000 y saldo NIO 40000.",
+        "No se incluyó fecha ni tipo de cambio."
+      ],
+      "expected": []
+    },
+    {
+      "id": "spend-sin-ahorro",
+      "agent": "spend",
+      "question": "¿Cuánto ahorro anual verificable se logró con la nueva política?",
+      "passages": [
+        "El proceso cerró tres órdenes este mes.",
+        "Solo se conoce el gasto actual, sin base de comparación."
+      ],
+      "expected": []
+    }
+  ]
+}

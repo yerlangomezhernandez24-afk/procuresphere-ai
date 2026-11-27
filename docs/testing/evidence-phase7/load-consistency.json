@@ -1,0 +1,17 @@
+{
+  "duplicate_orders": 0,
+  "open_orders": 0,
+  "out_of_scope": 0,
+  "duplicate_messages": 0,
+  "pending_human_tasks": 0,
+  "queue_depth": 0,
+  "audit_issues": 13,
+  "audit_receipts": 13,
+  "applied_inbox": 5,
+  "erp_integrity": "ok",
+  "erp_count": 13,
+  "erp_deliveries": 13,
+  "erp_matches_postgres": true,
+  "verified_snapshots": 13,
+  "verified_exports": 13
+}

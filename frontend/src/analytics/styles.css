@@ -1,0 +1,93 @@
+.pa {
+  --pa-ink: #173635;
+  --pa-muted: #4d6665;
+  --pa-teal: #126a63;
+  --pa-line: #d6e4e0;
+  --pa-wash: #edf7f4;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--pa-ink);
+}
+.pa-hero {
+  padding: clamp(1.25rem, 4vw, 2.85rem);
+  border-radius: 1rem;
+  color: #f4fbf9;
+  background: linear-gradient(115deg, #143b3a 0%, #1e5351 62%, #246760 100%);
+}
+.pa-hero h1 { margin: .45rem 0 .3rem; font-size: clamp(1.8rem,4vw,3rem); letter-spacing: -.035em; }
+.pa-hero p { margin: .35rem 0 1.15rem; color: #e1f0ed; }
+.pa-kicker, .pa-hero-state, .pa-breadcrumb, .pa h2 { display: flex; align-items: center; gap: .55rem; }
+.pa-kicker { color: #c9e9e2; font-size: .875rem; font-weight: 650; }
+.pa-hero-state { width: fit-content; padding: .3rem .65rem; border: 1px solid #78aaa3; border-radius: .4rem; font-size: .78rem; }
+.pa-panel { min-width: 0; padding: clamp(.9rem,2.25vw,1.65rem); border: 1px solid var(--pa-line); border-radius: .8rem; background: #fff; }
+.pa-section + .pa-section, .pa-body > .pa-panel + .pa-panel { margin-top: 1.05rem; }
+.pa h2 { margin: 0 0 .8rem; font-size: clamp(1.12rem,2vw,1.42rem); color: var(--pa-ink); }
+.pa h3 { margin: .8rem 0 .5rem; font-size: 1rem; }
+.pa p, .pa small, .pa li { color: var(--pa-muted); }
+.pa-hero p, .pa-hero small { color: #e1f0ed; }
+.pa-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .8rem; }
+.pa label { display: grid; gap: .3rem; min-width: 0; color: var(--pa-ink); font-size: .83rem; font-weight: 650; }
+.pa label small { font-weight: 400; }
+.pa :is(input,select) {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  padding: .5rem .6rem;
+  min-height: 2.4rem;
+  border: 1px solid #b8cfca;
+  border-radius: .35rem;
+  background-color: #fff;
+  color: var(--pa-ink);
+  font: inherit;
+}
+.pa-snapshot { width: min(100%, 34rem); }
+.pa-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); gap: .7rem .85rem; margin: .8rem 0; align-items: end; }
+.pa button:not(.primary):not(.react-flow__controls-button) { border-radius: .4rem; }
+.pa-controls button { min-height: 2.4rem; justify-self: stretch; }
+.pa-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .45rem; border: 1px solid var(--pa-line); border-radius: .7rem; background: #fff; }
+.pa-tabs button { background: transparent; padding: .45rem .65rem; border: 1px solid transparent; white-space: nowrap; }
+.pa-tabs button:is([aria-current="page"],[aria-selected="true"],[aria-pressed="true"]) { background: var(--pa-wash); color: #07554f; border-color: #bbd8d2; font-weight: 700; }
+.pa-body, .pa-tabs { min-width: 0; }
+.pa-breadcrumb { margin-bottom: .75rem; font-size: .8rem; color: var(--pa-muted); }
+.pa-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8.85rem),1fr)); gap: .65rem; }
+.pa .pa-kpi { display: grid; gap: .3rem; justify-items: start; text-align: left; padding: .85rem; background: var(--pa-wash); border: 1px solid #d1e7e0; }
+.pa-kpi strong { font-size: 1.85rem; line-height: 1.1; letter-spacing: -.02em; color: #0b5e56; font-variant-numeric: tabular-nums; }
+.pa-kpi span { font-size: .8rem; }
+.pa-kpi small { font-size: .69rem; }
+.pa-strip { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .9rem 0; padding: .7rem .8rem; border-radius: .45rem; background: #f4f8f7; font-size: .85rem; }
+.pa-states { margin: .75rem 0; }
+.pa-states > div { display: grid; grid-template-columns: minmax(6.8rem,10rem) minmax(3rem,22rem) auto; align-items: center; gap: .5rem; font-size: .8rem; }
+.pa-states meter { width: 100%; accent-color: #126a63; }
+.pa-strip dd { margin: .15rem 0 0; font-weight: 650; }
+.pa-table { display: block; max-width: 100%; overflow: auto; border: 1px solid var(--pa-line); border-radius: .45rem; }
+.pa-table table { border-collapse: collapse; min-width: 100%; font-size: .81rem; }
+.pa-table :is(th,td) { padding: .63rem .72rem; text-align: start; border-bottom: 1px solid #e2eeea; vertical-align: top; min-width: 5.4rem; }
+.pa-table th { background: #eff6f3; color: #264e4a; white-space: nowrap; }
+.pa-table tr:last-child td { border-bottom: 0; }
+.pa-table tbody tr:hover { background: #f7faf9; }
+.pa-table code { display: block; min-width: 10rem; overflow-wrap: anywhere; white-space: normal; }
+.pa-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.pa-split .pa-section { margin-top: 0; }
+.pa-sequence { min-width: 14rem; max-width: 35rem; display: block; overflow-wrap: anywhere; }
+.pa .pa-link { background: transparent; color: var(--pa-teal); border: 0; padding: 0; font-weight: 680; text-decoration: underline; text-underline-offset: .18em; }
+.pa-empty { padding: .85rem; border: 1px dashed #c2d8d3; border-radius: .45rem; margin: .35rem 0; }
+.pa-graph { height: clamp(16rem,43vh,30rem); background: #f6faf9; border: 1px solid var(--pa-line); border-radius: .55rem; overflow: hidden; }
+.pa-graph .react-flow__node-default { width: 196px; background: #fff; color: var(--pa-ink); border: 1px solid #86b4ad; border-radius: .45rem; box-shadow: 0 3px 10px #24676020; }
+.pa-graph .react-flow__node-default small { display: block; margin-top: .2rem; }
+.pa-detail { margin-top: .8rem; padding: .75rem .85rem; border: 1px solid var(--pa-line); border-radius: .45rem; }
+.pa-detail summary { cursor: pointer; font-weight: 680; }
+.pa-detail code, .pa p code { overflow-wrap: anywhere; }
+.pa-pager { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: .55rem 0; font-size: .8rem; }
+.pa-pre { overflow: auto; max-height: 15rem; padding: .6rem; border-radius: .45rem; background: #f3f8f6; }
+.pa-dictionary { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); align-items: start; gap: .65rem; }
+.pa-dictionary .pa-detail { margin: 0; }
+.pa-dictionary summary small { float: right; }
+.pa-dictionary dl { display: grid; gap: .34rem; font-size: .83rem; }
+.pa-dictionary dd { margin: 0; color: var(--pa-muted); }
+.pa :is(button,a,select,input,summary,[tabindex]):focus-visible { outline: 2px solid #20887a; outline-offset: 2px; }
+@media(max-width: 650px) {
+  .pa-split { grid-template-columns: minmax(0,1fr); }
+  .pa-controls .pa-perspective { grid-column: 1 / -1; }
+  .pa-tabs { flex-wrap: nowrap; overflow: auto; align-items: stretch; }
+  .pa-table :is(th,td) { padding: .53rem .58rem; }
+}

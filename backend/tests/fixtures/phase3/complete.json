@@ -1,0 +1,21 @@
+{
+  "invoice_number": "SYN-INV-030",
+  "issued_on": "2026-11-25",
+  "due_on": "2026-12-25",
+  "currency": "USD",
+  "reported_total": "3000.00",
+  "terms": "30 days",
+  "lines": [
+    {
+      "item_code": "IT-01",
+      "description": "Equipos verificados",
+      "unit": "EACH",
+      "quantity": "30",
+      "unit_cost": "100.00",
+      "discount_rate": "0",
+      "tax_rate": "0",
+      "order_position": "1",
+      "extra": "0"
+    }
+  ]
+}

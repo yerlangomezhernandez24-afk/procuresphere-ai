@@ -1,0 +1,49 @@
+.sourcing-filters, .button-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.sourcing-filters { align-items: end; }
+.sourcing-filters > .business-field { margin: 0; }
+.sourcing-filters input, .sourcing-filters select { max-width: 100%; }
+.sourcing-form { display: grid; gap: 1rem; margin-block: .9rem; }
+.business-card > .sourcing-form, .business-card > .business-field, .business-card > .button-row { margin-inline: 18px; }
+.sourcing-form fieldset {
+  border: 1px solid var(--line, #cedad5);
+  padding: .9rem;
+  min-width: 0;
+  margin: 0;
+  border-radius: .65rem;
+}
+.sourcing-form legend { font-size: .88rem; font-weight: 650; padding-inline: .35rem; }
+.sourcing-form .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.business-field { display: grid; gap: .35rem; margin-block: .3rem; font-size: .82rem; font-weight: 650; min-width: 0; }
+.business-field input, .business-field select, .business-field textarea, .sourcing-filters > input, .sourcing-filters > select {
+  min-height: 2.6rem;
+  min-width: 0;
+  padding: .52rem .65rem;
+  border: 1px solid var(--line, #cedad5);
+  border-radius: .45rem;
+  color: inherit;
+  font: inherit;
+  background: var(--surface, #fff);
+}
+.business-field textarea { min-height: 5rem; resize: vertical; }
+.sourcing-check { display: flex; align-items: center; gap: .45rem; font-size: .85rem; }
+.sourcing-table a, .business-card-head > a { color: #086052; font-weight: 650; }
+.sourcing-table details p, .sourcing-table details ul { margin: .4rem 0; white-space: normal; }
+.sourcing-table details ul { padding-left: 1.15rem; }
+.sourcing-table td { vertical-align: top; }
+.sourcing-note { font-size: .88rem; }
+.business-card > .sourcing-note { padding-inline: 18px; }
+.sourcing-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.badge.alert-stage { color: #8a2828; background: #fff1ef; }
+@media (max-width: 650px) {
+  form.sourcing-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  form.sourcing-filters > :first-child { grid-column: 1 / -1; }
+  .business-card > .sourcing-form, .business-card > .business-field, .business-card > .button-row { margin-inline: 12px; }
+  .sourcing-form fieldset { padding: .6rem; }
+  .sourcing-table { margin-block: .5rem; }
+  .button-row .button { white-space: normal; }
+}

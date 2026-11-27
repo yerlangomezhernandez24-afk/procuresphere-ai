@@ -1,0 +1,61 @@
+name: ProcureSphere verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      PROCURE_AI: ''
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked Python, Node and PostgreSQL
+        shell: pwsh
+        run: ./scripts/Install-Local.ps1 -InstallChromium -InstallPostgres
+      - name: Initialize PostgreSQL on the hosted runner
+        shell: pwsh
+        run: ./scripts/Initialize-Postgres.ps1 -CandidateOnly
+      - name: Backend, TypeScript, build and selected browser suites
+        env:
+          PYTEST_ADDOPTS: '--junitxml=../.runtime/ci-backend.xml'
+        shell: pwsh
+        run: ./scripts/Test-Local.ps1 -Browser chromium
+      - name: Real ERP and worker recovery
+        shell: pwsh
+        run: ./scripts/Test-IntegrationE2E.ps1
+      - name: Integration Hub browser
+        shell: pwsh
+        run: ./scripts/Test-IntegrationBrowser.ps1 -Browser chromium
+      - name: Audit npm advisories
+        working-directory: frontend
+        run: npm.cmd audit --audit-level=high
+      - name: Audit Python advisories
+        shell: pwsh
+        run: |
+          py -3.12 -m pip install 'pip-audit==2.10.0'
+          py -3.12 -m pip_audit --no-deps --disable-pip -r backend/requirements.lock
+      - name: Stop owned services
+        if: always()
+        shell: pwsh
+        run: ./scripts/Stop-Local.ps1 -StopPostgres
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: backend-test-report
+          path: .runtime/ci-backend.xml
+          if-no-files-found: ignore

@@ -1,0 +1,7 @@
+<Invoice xmlns="urn:procuresphere:invoice:1">
+  <invoice_number>SYN-XML-010</invoice_number><issued_on>2026-11-25</issued_on><due_on>2026-12-25</due_on>
+  <currency>USD</currency><reported_total>118.65</reported_total>
+  <lines><line><item_code>SERV-1</item_code><description>Servicio sintetico</description><unit>HOUR</unit>
+    <quantity>2.500</quantity><unit_cost>44.00</unit_cost><discount_rate>5</discount_rate><tax_rate>13</tax_rate>
+    <order_position>2</order_position><extra>0.50</extra></line></lines>
+</Invoice>

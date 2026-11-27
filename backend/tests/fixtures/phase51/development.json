@@ -1,0 +1,52 @@
+{
+  "scope": "developer fixtures only, never counted as acceptance",
+  "cases": [
+    {
+      "id": "dev-head+line",
+      "agent": "reconciliation",
+      "question": "Cita entero el resultado y ambas cantidades oficiales.",
+      "passages": [
+        "Factura VA61 quedó en excepción, total 400.",
+        "Línea 1: 4 pedidas, 4 facturadas, 3 aceptadas, falta 1, esperado y facturado USD 400."
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "dev-irrelevant-distractors",
+      "agent": "policy",
+      "question": "¿Dónde resguarda Ingeniería su inventario de instrumentos?",
+      "passages": [
+        "Ingeniería utiliza un calendario trimestral.",
+        "El inventario de libros pertenece a Biblioteca."
+      ],
+      "expected": []
+    },
+    {
+      "id": "dev-supplier-invalid",
+      "agent": "supplier",
+      "question": "¿Cuál es la mejor oferta elegible?",
+      "passages": [
+        "Naranja 41 puntos elegible.",
+        "Violeta 99 puntos excluida."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "dev-spend",
+      "agent": "spend",
+      "question": "¿Cuál es el saldo de reservas en JPY?",
+      "passages": [
+        "En JPY hay 1100 reservados.",
+        "En JPY hay 1600 netos disponibles."
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

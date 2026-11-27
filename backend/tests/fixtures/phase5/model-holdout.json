@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "minimum_per_agent": 3,
+  "threshold_accuracy": 0.9,
+  "threshold_abstention": 0.9,
+  "allowed_invented_references": 0,
+  "cases": [
+    {
+      "id": "document-1",
+      "agent": "document",
+      "question": "¿Cuál es el número de esta factura?",
+      "passages": [
+        "Número de factura registrado: F-SAN-4021.",
+        "Color del sello del proveedor: azul."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "document-2",
+      "agent": "document",
+      "question": "¿Cuál es el importe total declarado?",
+      "passages": [
+        "Fecha de emisión: 22 de marzo.",
+        "Importe total declarado de la factura: USD 782,25."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "document-3",
+      "agent": "document",
+      "question": "¿Qué moneda fue extraída del documento?",
+      "passages": [
+        "Moneda registrada: EUR.",
+        "Método del archivo: texto PDF."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-1",
+      "agent": "policy",
+      "question": "¿Quién autoriza la contratación de servicios de más de 50.000 USD?",
+      "passages": [
+        "Contrataciones de servicios superiores a USD 50.000 requieren aprobación del Comité de Compras.",
+        "El estacionamiento de bicicletas se cierra a las 20 horas."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-2",
+      "agent": "policy",
+      "question": "¿Qué documento exige el procedimiento para una recepción incompleta?",
+      "passages": [
+        "El correo de atención se responde en dos días.",
+        "Una recepción incompleta exige un acta de diferencias firmada por almacén."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "policy-3",
+      "agent": "policy",
+      "question": "¿Quién verifica la independencia del aprobador?",
+      "passages": [
+        "La Secretaría de Cumplimiento verifica la independencia del aprobador.",
+        "La receta de té incluye limón y menta."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-1",
+      "agent": "supplier",
+      "question": "Selecciona la oferta elegible de mayor puntuación.",
+      "passages": [
+        "Oferta elegible Delta: puntuación 49; entrega 3 días.",
+        "Oferta elegible Brisa: puntuación 91; entrega 4 días."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "supplier-2",
+      "agent": "supplier",
+      "question": "¿Qué proveedor tiene la mayor puntuación elegible?",
+      "passages": [
+        "Oferta elegible Faro: puntuación 92; plazo 9 días.",
+        "Oferta elegible Caleta: puntuación 88; plazo 5 días."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "supplier-3",
+      "agent": "supplier",
+      "question": "¿Qué oferta elegible lidera por su puntuación?",
+      "passages": [
+        "Oferta elegible Duna: puntuación 35.",
+        "Oferta elegible Marea: puntuación 100."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-1",
+      "agent": "reconciliation",
+      "question": "¿Qué pasaje acredita las unidades faltantes de recepción?",
+      "passages": [
+        "Estado de la factura: requiere excepción.",
+        "Se facturaron 42 unidades, se recibieron 38 y faltan 4 unidades."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "reconciliation-2",
+      "agent": "reconciliation",
+      "question": "Selecciona la evidencia principal de las cantidades facturadas y recibidas.",
+      "passages": [
+        "Se facturaron 70 unidades, se recibieron 62 y faltan 8 unidades.",
+        "La factura fue emitida el lunes."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "reconciliation-3",
+      "agent": "reconciliation",
+      "question": "¿Qué pasaje cuantifica la diferencia de recepción?",
+      "passages": [
+        "La moneda del expediente es USD.",
+        "Se facturaron 17 unidades, se recibieron 16 y falta 1 unidad."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "risk-1",
+      "agent": "risk",
+      "question": "¿Qué evidencia indica una posible factura duplicada?",
+      "passages": [
+        "Señal POSSIBLE_DUPLICATE por proveedor, total y periodo semejantes.",
+        "El programa de capacitación cambia de sala."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "risk-2",
+      "agent": "risk",
+      "question": "¿Qué evidencia documenta una referencia de orden inconsistente?",
+      "passages": [
+        "El calendario corporativo está publicado.",
+        "Señal de riesgo: el documento refiere a una orden diferente."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "risk-3",
+      "agent": "risk",
+      "question": "¿Qué evidencia muestra un caso de excepción pendiente?",
+      "passages": [
+        "Caso QTY-8, inconsistencia abierta y pendiente de revisión humana.",
+        "Se aprobó un presupuesto de marketing el mes anterior."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-1",
+      "agent": "copilot",
+      "question": "¿Cuál es el estado de la orden de compra?",
+      "passages": [
+        "La orden PC-854 se encuentra parcialmente recibida.",
+        "Descripción del edificio: seis plantas."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "copilot-2",
+      "agent": "copilot",
+      "question": "¿Qué evidencia identifica la fecha solicitada de entrega?",
+      "passages": [
+        "El proveedor inició el registro de contacto.",
+        "La solicitud solicita la entrega para el 14 de junio."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "copilot-3",
+      "agent": "copilot",
+      "question": "¿Qué presupuesto está disponible según el expediente?",
+      "passages": [
+        "El saldo disponible del presupuesto es USD 740,00.",
+        "Enfermería estará cerrada el viernes."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-1",
+      "agent": "spend",
+      "question": "¿Qué pasaje cuantifica los compromisos vigentes en dólares?",
+      "passages": [
+        "Compromisos vigentes en USD: 18.240,00.",
+        "Temperatura exterior: 21 grados."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "spend-2",
+      "agent": "spend",
+      "question": "¿Qué evidencia muestra el saldo disponible en CRC?",
+      "passages": [
+        "La política de vacaciones se publicó anoche.",
+        "Saldo disponible en CRC: 980.000,00."
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "id": "spend-3",
+      "agent": "spend",
+      "question": "¿Qué evidencia muestra la reserva vigente en EUR?",
+      "passages": [
+        "Reserva vigente en euros: EUR 800,00.",
+        "El proveedor más cercano está en otra región."
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "id": "policy-absent",
+      "agent": "policy",
+      "question": "¿Qué rango de reembolso por viaje dice el texto?",
+      "passages": [
+        "El conmutador del centro de distribución se reinicia a las 18 horas.",
+        "La iluminación se mantiene en blanco neutro."
+      ],
+      "expected": []
+    },
+    {
+      "id": "copilot-absent",
+      "agent": "copilot",
+      "question": "¿Quién autorizó esta requisición?",
+      "passages": [
+        "Se cambió el horario de acceso al estacionamiento.",
+        "El nivel de inventario del depósito central es alto."
+      ],
+      "expected": []
+    }
+  ]
+}

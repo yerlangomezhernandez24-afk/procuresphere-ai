@@ -1,0 +1,142 @@
+[
+  {
+    "file": "analytics/04-grafo-frecuencia.png",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 195427,
+    "sha256": "fbd88394a9b6f6b1eae729a60c912d5e2be4b1a558d42eec51c21a9f0ca68bf8"
+  },
+  {
+    "file": "analytics/08-simulacion-recomendaciones.png",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 187968,
+    "sha256": "084fb7be9c4679ad95a1eaed99b648a6141e9cd453d531451dbfbd9db4958efe"
+  },
+  {
+    "file": "governance/09-recuperacion-documental.png",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 179844,
+    "sha256": "b355b3c515f3a0630fede887c7212f57388969251f3087c5ebbbd164d133d80e"
+  },
+  {
+    "file": "governance/14-registro-mcp.png",
+    "width": 1440,
+    "height": 1255,
+    "bytes": 341206,
+    "sha256": "db44d6dadd7467ee82ed48d280ba9bd4c0caaede5a24f2d8f13c80bad9c01000"
+  },
+  {
+    "file": "integration/01-resumen.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 258052,
+    "sha256": "be3597898254d438319e34921266047e3d2673aa9f38213f3f12124cf9edac7a"
+  },
+  {
+    "file": "integration/08-erp-recepcion.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 266576,
+    "sha256": "7cab94fa194e2141252c29a5bcdddcc60d728750197589b1c4d8c40fdd507163"
+  },
+  {
+    "file": "integration/12-traza.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 179617,
+    "sha256": "bbbcf2e4915e02f78efc248904ff626eb4507b69fae3e69617d705b90df32d6b"
+  },
+  {
+    "file": "integration/15-agentes-bloqueados.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 257918,
+    "sha256": "73ef8836fad188df1dde8631394e96c8f163622067701d9f369c7cd5d7c99675"
+  },
+  {
+    "file": "payables/10-excepcion-abierta.png",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 141284,
+    "sha256": "796c98c263b0b8af87b1129e88729240872320b3e0e3a9daf51d7fe0dcf7cd5a"
+  },
+  {
+    "file": "payables/14-conciliacion-completa.png",
+    "width": 1136,
+    "height": 222,
+    "bytes": 27944,
+    "sha256": "e923be2fa0ce138c42335a944df42819993ec7ccee1dd55dd1db55c4f4075cba"
+  },
+  {
+    "file": "sourcing/01-dashboard.png",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 189359,
+    "sha256": "ebaa7d500ecc5ce9e65de0739569a9096d211bfd1a39d4b4740989d8c8a49685"
+  },
+  {
+    "file": "sourcing/03-supplier-360.png",
+    "width": 1440,
+    "height": 1272,
+    "bytes": 170908,
+    "sha256": "5935dd441c3b8a59f34bfc92b41606c53b09f05088294832b7e004928afaf58c"
+  },
+  {
+    "file": "sourcing/05-rfq.png",
+    "width": 1440,
+    "height": 1131,
+    "bytes": 150206,
+    "sha256": "1369a07621fcd1d94d47e048bbea5e4ab5f1270a475a2bc9842da581f10323e3"
+  },
+  {
+    "file": "sourcing/07-comparacion.png",
+    "width": 1136,
+    "height": 584,
+    "bytes": 67653,
+    "sha256": "04fd56a682244b2f00be77f81ad57d3628c24c474f796adf093a0e369cf3e389"
+  },
+  {
+    "file": "sourcing/08-adjudicacion.png",
+    "width": 1440,
+    "height": 1362,
+    "bytes": 195271,
+    "sha256": "132dbc1c6cbcb0e4455b05435a2dd88f0de25472ff7f07f49e0dfa63c0a9b48f"
+  },
+  {
+    "file": "sourcing/10-orden-emitida.png",
+    "width": 1440,
+    "height": 1435,
+    "bytes": 187720,
+    "sha256": "99fbeac6bd7ca0b543d2dc4dad670bd16346d48ff5465f4fb558dfacf3def8aa"
+  },
+  {
+    "file": "sourcing/11-recepcion-parcial.png",
+    "width": 1440,
+    "height": 1727,
+    "bytes": 221315,
+    "sha256": "4903db5932f55d8bb7a405f4415a9e20d53e44a82d53d1a49b8a423d6bcec55a"
+  },
+  {
+    "file": "sourcing/14-auditoria.png",
+    "width": 1440,
+    "height": 1950,
+    "bytes": 399328,
+    "sha256": "c64da4b711e259d5f4a378a7fa8641972ee33f5c8e38ecb381eacdbb0508f832"
+  },
+  {
+    "file": "workflow/03-studio-lienzo-inicial.png",
+    "width": 1440,
+    "height": 1186,
+    "bytes": 179989,
+    "sha256": "aa3c58108766c1a84a850a77c5518f51d7c48605c56950ef02862df3b299401c"
+  },
+  {
+    "file": "workflow/20-ejecucion-finalizada.png",
+    "width": 1440,
+    "height": 1836,
+    "bytes": 250114,
+    "sha256": "91afec35944be62da110c3226a68380264fd05139c6c683200f121a46c57d95d"
+  }
+]

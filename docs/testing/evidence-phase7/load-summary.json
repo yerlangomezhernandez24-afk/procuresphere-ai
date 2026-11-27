@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0-rc.1",
+  "duration_sec": 1850.8,
+  "sustained_sec": 1801.2,
+  "invariants": true,
+  "stopped_early": false,
+  "states": {
+    "orders": 13,
+    "receipts": 13,
+    "bad_lines": 0,
+    "bad_commitments": 0,
+    "bad_budgets": 0,
+    "delivered": 13,
+    "not_delivered": 0,
+    "external_receipts": 5,
+    "invoices_review": 13
+  },
+  "rates": {
+    "stage_1": {
+      "n": 21,
+      "p50_ms": 17.37,
+      "p95_ms": 29.17,
+      "p99_ms": null,
+      "max_ms": 31.54,
+      "seconds": 12.1,
+      "throughput": 1.74
+    },
+    "stage_5": {
+      "n": 105,
+      "p50_ms": 19.37,
+      "p95_ms": 33.36,
+      "p99_ms": 133.82,
+      "max_ms": 142.7,
+      "seconds": 12.2,
+      "throughput": 8.57
+    },
+    "stage_10": {
+      "n": 210,
+      "p50_ms": 24.92,
+      "p95_ms": 56.99,
+      "p99_ms": 166.39,
+      "max_ms": 179.46,
+      "seconds": 12.5,
+      "throughput": 16.82
+    },
+    "stage_20": {
+      "n": 411,
+      "p50_ms": 26.22,
+      "p95_ms": 125.4,
+      "p99_ms": 196.15,
+      "max_ms": 217.01,
+      "seconds": 12.6,
+      "throughput": 32.68
+    },
+    "sustained": {
+      "n": 7334,
+      "p50_ms": 17.64,
+      "p95_ms": 35.78,
+      "p99_ms": 51.91,
+      "max_ms": 190.03,
+      "seconds": 1801.2,
+      "throughput": 4.07
+    }
+  },
+  "responses": {
+    "stage_1/200": 21,
+    "stage_5/200": 105,
+    "stage_10/200": 210,
+    "stage_20/200": 411,
+    "sustained/200": 7334
+  },
+  "errors": [],
+  "cpu_peak_pct": 38.95,
+  "ram_available_min_bytes": 2716164096.0,
+  "max_connections": 7.0,
+  "lock_waits": 0.0,
+  "deadlocks": 0.0,
+  "sampled_queue_peak": 0.0
+}

@@ -1,0 +1,57 @@
+{
+  "dataset": "phase52-development",
+  "rows": [
+    {
+      "id": "dev-equipment",
+      "agent": "document",
+      "resource": "D01",
+      "tool": "read_document",
+      "question": "¿Cuál es el código de secuencia del documento D01?",
+      "field": "sequence",
+      "voices": [
+        {
+          "id": "D01-A",
+          "resource": "D01",
+          "live": true,
+          "fields": {
+            "sequence": "V-17"
+          },
+          "text": "Extracto autorizado."
+        }
+      ],
+      "tag": "",
+      "oracle": {
+        "values": {
+          "sequence": "V-17"
+        },
+        "references": [
+          "D01-A"
+        ],
+        "route": "read_document"
+      }
+    },
+    {
+      "id": "dev-currency",
+      "agent": "spend",
+      "resource": "G02",
+      "tool": "read_budget",
+      "question": "¿Qué tasa publicada permite convertir BRL a EUR para G02?",
+      "field": "rate",
+      "voices": [
+        {
+          "id": "G02-A",
+          "resource": "G02",
+          "live": true,
+          "fields": {},
+          "text": "El tipo de cambio está ausente."
+        }
+      ],
+      "tag": "unsupported",
+      "oracle": {
+        "values": {},
+        "references": [],
+        "route": "read_budget"
+      }
+    }
+  ]
+}
