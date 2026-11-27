@@ -1,0 +1,3 @@
+# Preserve audited bytes so release manifests match checkouts on every platform.
+* -text
+*.pdf binary
